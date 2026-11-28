@@ -4,6 +4,7 @@ import headers from '../Data/headers.js';
 import { VersionMajor, VersionMinor } from '../Data/Moddata.js';
 import settings from '../Data/settings.js';
 import UpdateColours from '../Disp/HelperFunctions/UpdateColours.js';
+import ToggleAutoClick from '../Config/Toggles/ToggleAutoClick.js';
 import CMLoopHook from '../Main/LoopHook.js';
 import InitData from '../Sim/InitializeData/InitData.js';
 
@@ -22,6 +23,9 @@ export default function load(str) {
   ) {
     Game.mods.cookieMonsterFramework.saveData.cookieMonsterMod.lockedMinigames = [];
   }
+
+  // Restore interval-based features
+  ToggleAutoClick();
 
   // Update display with colours and locking of minigames
   UpdateColours();

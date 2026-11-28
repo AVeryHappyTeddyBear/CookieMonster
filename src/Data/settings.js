@@ -4,6 +4,7 @@ import CheckNotificationPermissions from '../Config/CheckNotificationPermissions
 import RefreshScale from '../Disp/HelperFunctions/RefreshScale.js';
 import { SimDoSims } from '../Sim/VariablesAndData.js'; // eslint-disable-line no-unused-vars
 import ToggleBotBar from '../Config/Toggles/ToggleBotBar.js';
+import ToggleAutoClick from '../Config/Toggles/ToggleAutoClick.js';
 import ToggleDetailedTime from '../Config/Toggles/ToggleDetailedTime.js';
 import ToggleGCTimer from '../Config/Toggles/ToggleGCTimer.js';
 import ToggleSectionHideButtons from '../Config/Toggles/ToggleSectionHideButtons.js';
@@ -731,6 +732,17 @@ const settings = {
   ),
 
   // Miscellaneous
+  AutoClick: new settingClasses.SettingStandardWithFunc(
+    0,
+    'bool',
+    'Miscellaneous',
+    ['Auto-click OFF', 'Auto-click ON'],
+    'Repeatedly click the big cookie',
+    true,
+    () => {
+      ToggleAutoClick();
+    },
+  ),
   BulkBuyBlock: new settingClasses.SettingStandard(
     1,
     'bool',
