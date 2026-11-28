@@ -1,4 +1,5 @@
 import { CacheLastChoEgg, CacheUpgrades } from '../../../Cache/VariablesAndData.js';
+import { GetAutoClickCps } from '../../../Config/Toggles/ToggleAutoClick.js';
 
 import Beautify from '../../BeautifyAndFormatting/Beautify.js';
 import FormatTime from '../../BeautifyAndFormatting/FormatTime.js';
@@ -57,7 +58,7 @@ export default function Upgrade() {
       l('CMTooltipCookiePerClick').previousSibling.style.display = 'block';
     }
     // If only a clicking power upgrade change PP to click-based period
-    if (!TooltipBonusIncome && TooltipBonusMouse) {
+    if (!TooltipBonusIncome && TooltipBonusMouse && !GetAutoClickCps()) {
       l('CMTooltipPP').textContent = `${Beautify(TooltipPrice / TooltipBonusMouse)} Clicks`;
       l('CMTooltipPP').style.color = 'white';
       l('Payback PeriodTitle').style.display = 'block';

@@ -1,3 +1,4 @@
+import GetCPS from '../../Disp/HelperFunctions/GetCPS.js';
 import GetWrinkConfigBank from '../../Disp/HelperFunctions/GetWrinkConfigBank.js';
 import { ColourGray } from '../../Disp/VariablesAndData.js';
 import BuildingGetPrice from '../../Sim/SimulationEvents/BuyBuilding.js';
@@ -57,9 +58,10 @@ function CachePP(target, amount) {
       Game.Objects[i].free,
       amount,
     );
-    if (Game.cookiesPs) {
+    const effectiveCps = GetCPS();
+    if (effectiveCps) {
       target[i].pp = // eslint-disable-line no-param-reassign
-        Math.max(price - (Game.cookies + GetWrinkConfigBank()), 0) / Game.cookiesPs +
+        Math.max(price - (Game.cookies + GetWrinkConfigBank()), 0) / effectiveCps +
         price / target[i].bonus;
     } else target[i].pp = price / target[i].bonus; // eslint-disable-line no-param-reassign
     if (

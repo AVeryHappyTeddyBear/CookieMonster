@@ -36,6 +36,16 @@ If the relevant option is enabled, CM will color-code each of them based on thei
 
 Note: For this index, **lower is better**, meaning a building with a PP of 1 is more interesting than one with a PP of 3.
 
+### Automation options
+
+Additional options are available under **Miscellaneous**:
+
+- **Auto-click** repeatedly clicks the big cookie.
+- **Auto-click golden cookies** automatically clicks spawned golden and wrath cookies.
+- **Auto-buy best PP** buys the building or upgrade with the lowest Payback Period when that item is affordable.
+
+Auto-click income is included in effective CPS and PP calculations. The CPS display shows total, base, and clicking CPS separately. Custom FreeSound notification effects have been removed.
+
 ## Using
 
 ### Bookmarklet

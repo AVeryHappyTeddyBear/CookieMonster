@@ -15,6 +15,7 @@ import {
   CacheObjectsNextAchievement,
   CacheUpgrades,
 } from '../VariablesAndData.js';
+import { GetAutoClickCps } from '../../Config/Toggles/ToggleAutoClick.js';
 
 /**
  * This functions starts the calculation/simulation of the bonus income of buildings
@@ -55,7 +56,14 @@ function CacheUpgradeIncome() {
     } else {
       CacheUpgrades[upgradeName] = {};
       if (bonusIncome[0]) CacheUpgrades[upgradeName].bonus = bonusIncome[0];
-      if (bonusIncome[1]) CacheUpgrades[upgradeName].bonusMouse = bonusIncome[1];
+      if (bonusIncome[1]) {
+        CacheUpgrades[upgradeName].bonusMouse = bonusIncome[1];
+        const autoclickRate = GetAutoClickCps();
+        if (autoclickRate) {
+          CacheUpgrades[upgradeName].bonus =
+            (CacheUpgrades[upgradeName].bonus || 0) + bonusIncome[1] * autoclickRate;
+        }
+      }
     }
   }
 }

@@ -4,7 +4,9 @@ import CheckNotificationPermissions from '../Config/CheckNotificationPermissions
 import RefreshScale from '../Disp/HelperFunctions/RefreshScale.js';
 import { SimDoSims } from '../Sim/VariablesAndData.js'; // eslint-disable-line no-unused-vars
 import ToggleBotBar from '../Config/Toggles/ToggleBotBar.js';
-import ToggleAutoClick from '../Config/Toggles/ToggleAutoClick.js';
+import ToggleAutoClick, {
+  SyncAutomationIntervals,
+} from '../Config/Toggles/ToggleAutoClick.js';
 import ToggleDetailedTime from '../Config/Toggles/ToggleDetailedTime.js';
 import ToggleGCTimer from '../Config/Toggles/ToggleGCTimer.js';
 import ToggleSectionHideButtons from '../Config/Toggles/ToggleSectionHideButtons.js';
@@ -764,6 +766,28 @@ const settings = {
     true,
     () => {
       Game.UpdateMenu();
+    },
+  ),
+  AutoClickGolden: new settingClasses.SettingStandardWithFunc(
+    0,
+    'bool',
+    'Miscellaneous',
+    ['Auto-click golden cookies OFF', 'Auto-click golden cookies ON'],
+    'Automatically click spawned golden and wrath cookies',
+    true,
+    () => {
+      SyncAutomationIntervals();
+    },
+  ),
+  AutoBuyPP: new settingClasses.SettingStandardWithFunc(
+    0,
+    'bool',
+    'Miscellaneous',
+    ['Auto-buy best PP OFF', 'Auto-buy best PP ON'],
+    'Automatically buy the affordable building or upgrade with the lowest payback period',
+    true,
+    () => {
+      SyncAutomationIntervals();
     },
   ),
 };

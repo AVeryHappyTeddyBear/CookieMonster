@@ -7,6 +7,8 @@ import { UpdateTimerBar } from './InfoBars/TimerBar.js';
 import RefreshMenu from './MenuSections/Refreshmenu.js';
 import UpdateTooltips from './Tooltips/UpdateTooltips.js';
 import { CheckWrinklerTooltip, UpdateWrinklerTooltip } from './Tooltips/WrinklerTooltips.js';
+import { GetAutoClickIncome, GetMeasuredAutoClickRate } from '../Config/Toggles/ToggleAutoClick.js';
+import Beautify from './BeautifyAndFormatting/Beautify.js';
 
 /**
  * This function handles all custom drawing for the Game.Draw() function.
@@ -49,4 +51,35 @@ export default function CMDrawHook() {
 
   // Update display of wrinkler buttons, this checks if Elder Pledge has been bought and if they should be disabled
   ToggleWrinklerButtons();
+
+  UpdateCPSBreakdown();
+}
+
+function UpdateCPSBreakdown() {
+  const enabled =
+    Game.mods.cookieMonsterFramework.saveData.cookieMonsterMod.settings.AutoClick === 1;
+  if (!enabled) {
+    const existing = document.getElementById('CMCPSBreakdown');
+    if (existing) existing.remove();
+    return;
+  }
+
+  let display = document.getElementById('CMCPSBreakdown');
+  if (!display) {
+    display = document.createElement('div');
+    display.id = 'CMCPSBreakdown';
+    display.style.cssText =
+      'position:absolute;z-index:1000;pointer-events:none;text-align:center;left:0;right:0;top:82px;font-size:12px;line-height:15px;color:white;text-shadow:0 1px 2px black;';
+    const wrapper = document.getElementById('sectionMiddle') || document.getElementById('wrapper');
+    if (wrapper) wrapper.appendChild(display);
+  }
+
+  const baseCps = Game.cookiesPs;
+  const clickCps = GetAutoClickIncome();
+  const totalCps = baseCps + clickCps;
+  const clickRate = GetMeasuredAutoClickRate();
+  display.innerHTML =
+    `Total CPS: ${Beautify(totalCps, 3)}<br>` +
+    `Base CPS: ${Beautify(baseCps, 3)}<br>` +
+    `Click CPS: ${Beautify(clickCps, 3)} (${Beautify(clickRate, 1)} clicks/s)`;
 }
