@@ -15,13 +15,6 @@ export default function CheckMagicMeter() {
     else if (!LastMagicBarFull) {
       LastMagicBarFull = true;
       nF.createFlash('cookieMonsterMod', 3, 'MagicFlash', false);
-      nF.playCMSound(
-        'cookieMonsterMod',
-        Game.mods.cookieMonsterFramework.saveData.cookieMonsterMod.settings.MagicSoundURL,
-        'MagicSound',
-        'MagicVolume',
-        false,
-      );
       nF.createNotification(
         'cookieMonsterMod',
         'MagicNotification',

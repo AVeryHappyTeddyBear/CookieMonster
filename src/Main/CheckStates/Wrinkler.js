@@ -23,26 +23,6 @@ export default function CheckWrinklerCount() {
       }
       if (
         CurrentWrinklers === Game.getWrinklersMax() &&
-        Game.mods.cookieMonsterFramework.saveData.cookieMonsterMod.settings.WrinklerMaxSound
-      ) {
-        nF.playCMSound(
-          'cookieMonsterMod',
-          Game.mods.cookieMonsterFramework.saveData.cookieMonsterMod.settings.WrinklerMaxSoundURL,
-          'WrinklerMaxSound',
-          'WrinklerMaxVolume',
-          false,
-        );
-      } else {
-        nF.playCMSound(
-          'cookieMonsterMod',
-          Game.mods.cookieMonsterFramework.saveData.cookieMonsterMod.settings.WrinklerSoundURL,
-          'WrinklerSound',
-          'WrinklerVolume',
-          false,
-        );
-      }
-      if (
-        CurrentWrinklers === Game.getWrinklersMax() &&
         Game.mods.cookieMonsterFramework.saveData.cookieMonsterMod.settings.WrinklerMaxNotification
       ) {
         nF.createNotification(

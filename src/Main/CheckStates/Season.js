@@ -16,13 +16,6 @@ export default function CheckSeasonPopup() {
       }
     });
     nF.createFlash('cookieMonsterMod', 3, 'SeaFlash', false);
-    nF.playCMSound(
-      'cookieMonsterMod',
-      Game.mods.cookieMonsterFramework.saveData.cookieMonsterMod.settings.SeaSoundURL,
-      'SeaSound',
-      'SeaVolume',
-      false,
-    );
     nF.createNotification(
       'cookieMonsterMod',
       'SeaNotification',

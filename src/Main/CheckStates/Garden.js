@@ -11,13 +11,6 @@ export default function CheckGardenTick() {
   ) {
     if (LastGardenNextStep !== 0 && LastGardenNextStep < Date.now()) {
       nF.createFlash('cookieMonsterMod', 3, 'GardFlash', false);
-      nF.playCMSound(
-        'cookieMonsterMod',
-        Game.mods.cookieMonsterFramework.saveData.cookieMonsterMod.settings.GardSoundURL,
-        'GardSound',
-        'GardVolume',
-        false,
-      );
     }
     LastGardenNextStep = Game.Objects.Farm.minigame.nextStep;
   }

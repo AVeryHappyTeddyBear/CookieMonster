@@ -47,13 +47,6 @@ export default function CheckGoldenCookie() {
     if (LastGoldenCookieState) {
       if (LastSpawnedGoldenCookieState < CurrSpawnedGoldenCookieState) {
         nF.createFlash('cookieMonsterMod', 3, 'GCFlash', false);
-        nF.playCMSound(
-          'cookieMonsterMod',
-          Game.mods.cookieMonsterFramework.saveData.cookieMonsterMod.settings.GCSoundURL,
-          'GCSound',
-          'GCVolume',
-          false,
-        );
         nF.createNotification(
           'cookieMonsterMod',
           'GCNotification',

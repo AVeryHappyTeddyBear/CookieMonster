@@ -10,13 +10,6 @@ export default function CheckTickerFortune() {
     LastTickerFortuneState = Game.TickerEffect && Game.TickerEffect.type === 'fortune';
     if (LastTickerFortuneState) {
       nF.createFlash('cookieMonsterMod', 3, 'FortuneFlash', false);
-      nF.playCMSound(
-        'cookieMonsterMod',
-        Game.mods.cookieMonsterFramework.saveData.cookieMonsterMod.settings.FortuneSoundURL,
-        'FortuneSound',
-        'FortuneVolume',
-        false,
-      );
       nF.createNotification(
         'cookieMonsterMod',
         'FortuneNotification',
