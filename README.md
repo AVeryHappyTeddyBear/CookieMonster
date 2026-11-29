@@ -41,8 +41,9 @@ Note: For this index, **lower is better**, meaning a building with a PP of 1 is 
 Additional options are available under **Miscellaneous**:
 
 - **Auto-click** repeatedly clicks the big cookie.
-- **Auto-click golden cookies** automatically clicks spawned golden and wrath cookies.
-- **Auto-buy best PP** buys the building or upgrade with the lowest Payback Period when that item is affordable.
+- **Auto-click golden cookies** automatically pops spawned golden cookies and other poppable shimmers, except Wrath cookies.
+- **Auto-pop wrinklers** automatically pops spawned wrinklers, including shiny wrinklers.
+- **Auto-buy best PP** buys the affordable building or upgrade with the lowest Payback Period, skipping free selector controls.
 
 Auto-click income is included in effective CPS and PP calculations. The CPS display shows total, base, and clicking CPS separately. Custom FreeSound notification effects have been removed.
 
@@ -53,9 +54,7 @@ Auto-click income is included in effective CPS and PP calculations. The CPS disp
 Copy this code and save it as a bookmark. Paste it in the URL section. To activate, click the bookmark when the game's open.
 
 ```javascript
-javascript: (function () {
-  Game.LoadMod('https://cookiemonsterteam.github.io/CookieMonster/dist/CookieMonster.js');
-})();
+javascript:(function(){Game.LoadMod('https://cookiemonsterteam.github.io/CookieMonster/dist/CookieMonster.js');})();
 ```
 
 If (for some reason) the above doesn't work, trying pasting everything after the <code>javascript:</code> bit into your browser's console.

@@ -1,5 +1,6 @@
 import CopyData from '../../Sim/SimulationData/CopyData.js';
 import { TooltipName, TooltipType } from '../VariablesAndData.js';
+import { CacheUpgrades } from '../../Cache/VariablesAndData.js';
 import * as Create from './CreateTooltip.js';
 import Building from './TypesOfTooltips/Building.js';
 import GardenPlots from './TypesOfTooltips/GardenPlots.js';
@@ -16,6 +17,18 @@ import WrinklerButton from './TypesOfTooltips/WrinklerButton.js';
  * This function updates the sections of the tooltips created by CookieMonster
  */
 export default function UpdateTooltips() {
+  if (TooltipType === 'u') {
+    const upgrade = Game.UpgradesInStore[TooltipName];
+    if (!upgrade || typeof CacheUpgrades[upgrade.name] === 'undefined') {
+      const tooltipArea = l('CMTooltipArea');
+      if (tooltipArea) tooltipArea.style.display = 'none';
+
+      const warningPanel = document.getElementById('CMDispTooltipWarningParent');
+      if (warningPanel) warningPanel.remove();
+      return;
+    }
+  }
+
   CopyData();
   if (l('tooltipAnchor').style.display !== 'none' && l('CMTooltipArea')) {
     l('CMTooltipArea').innerHTML = '';

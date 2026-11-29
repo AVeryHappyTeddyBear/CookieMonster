@@ -6024,7 +6024,7 @@ function ToggleAutoClick() {
   }, 1);
 }
 
-/** Automatically pops every currently spawned golden/wrath cookie. */
+/** Automatically pops every currently spawned shimmer that can be popped. */
 function ClickGoldenCookies() {
   if (
     Game.mods.cookieMonsterFramework.saveData.cookieMonsterMod.settings.AutoClickGolden !== 1
@@ -6033,7 +6033,20 @@ function ClickGoldenCookies() {
 
   Object.keys(Game.shimmers).forEach((id) => {
     const shimmer = Game.shimmers[id];
-    if (shimmer.type === 'golden' && typeof shimmer.pop === 'function') shimmer.pop();
+    if (shimmer.type === 'golden' && shimmer.wrath) return;
+    if (typeof shimmer.pop === 'function') shimmer.pop();
+  });
+}
+
+/** Automatically pops every active wrinkler, including shiny ones. */
+function AutoPopWrinklers() {
+  if (
+    Game.mods.cookieMonsterFramework.saveData.cookieMonsterMod.settings.AutoPopWrinklers !== 1
+  )
+    return;
+
+  Game.wrinklers.forEach((wrinkler) => {
+    if (wrinkler.phase === 2) wrinkler.hp = 0;
   });
 }
 
@@ -6074,14 +6087,25 @@ function AutoBuyBestPP() {
   Game.UpgradesInStore.forEach((upgrade) => {
     if (!upgrade || upgrade.bought) return;
     const name = upgrade.name;
+    if (name === 'Golden switch [on]' || name === 'Golden switch [off]') return;
     if (typeof CacheUpgrades[name] === 'undefined') return;
-    consider('upgrade', name, 1, upgrade.getPrice(), CacheUpgrades[name].pp);
+    const price = upgrade.getPrice();
+    if (price <= 0) return;
+    consider('upgrade', name, 1, price, CacheUpgrades[name].pp);
   });
 
   if (!best || best.price > Game.cookies) return;
 
   if (best.type === 'building') {
     Game.Objects[best.name].buy(best.amount);
+  } else if (best.name === 'One mind') {
+    const originalConfirm = window.confirm;
+    window.confirm = () => true;
+    try {
+      Game.Upgrades[best.name].buy();
+    } finally {
+      window.confirm = originalConfirm;
+    }
   } else {
     Game.Upgrades[best.name].buy();
   }
@@ -6091,7 +6115,10 @@ function AutoBuyBestPP() {
 function SyncAutomationIntervals() {
   const settings =
     Game.mods.cookieMonsterFramework.saveData.cookieMonsterMod.settings;
-  const enabled = settings.AutoClickGolden === 1 || settings.AutoBuyPP === 1;
+  const enabled =
+    settings.AutoClickGolden === 1 ||
+    settings.AutoPopWrinklers === 1 ||
+    settings.AutoBuyPP === 1;
 
   if (!enabled) {
     if (typeof automationInterval !== 'undefined') {
@@ -6105,6 +6132,7 @@ function SyncAutomationIntervals() {
 
   automationInterval = setInterval(() => {
     ClickGoldenCookies();
+    AutoPopWrinklers();
     AutoBuyBestPP();
   }, 100);
 }
@@ -9187,10 +9215,23 @@ function WrinklerButton() {
 
 
 
+
 /**
  * This function updates the sections of the tooltips created by CookieMonster
  */
 function UpdateTooltips() {
+  if (TooltipType === 'u') {
+    const upgrade = Game.UpgradesInStore[TooltipName];
+    if (!upgrade || typeof CacheUpgrades[upgrade.name] === 'undefined') {
+      const tooltipArea = l('CMTooltipArea');
+      if (tooltipArea) tooltipArea.style.display = 'none';
+
+      const warningPanel = document.getElementById('CMDispTooltipWarningParent');
+      if (warningPanel) warningPanel.remove();
+      return;
+    }
+  }
+
   CopyData();
   if (l('tooltipAnchor').style.display !== 'none' && l('CMTooltipArea')) {
     l('CMTooltipArea').innerHTML = '';
@@ -12309,7 +12350,18 @@ const settings_settings = {
     'bool',
     'Miscellaneous',
     ['Auto-click golden cookies OFF', 'Auto-click golden cookies ON'],
-    'Automatically click spawned golden and wrath cookies',
+    'Automatically click spawned golden cookies and other poppable shimmers, except Wrath cookies',
+    true,
+    () => {
+      SyncAutomationIntervals();
+    },
+  ),
+  AutoPopWrinklers: new settingClasses.SettingStandardWithFunc(
+    0,
+    'bool',
+    'Miscellaneous',
+    ['Auto-pop wrinklers OFF', 'Auto-pop wrinklers ON'],
+    'Automatically pop all spawned wrinklers, including shiny wrinklers',
     true,
     () => {
       SyncAutomationIntervals();
@@ -12320,7 +12372,7 @@ const settings_settings = {
     'bool',
     'Miscellaneous',
     ['Auto-buy best PP OFF', 'Auto-buy best PP ON'],
-    'Automatically buy the affordable building or upgrade with the lowest payback period',
+    'Automatically buy the affordable building or upgrade with the lowest payback period, excluding Golden switch',
     true,
     () => {
       SyncAutomationIntervals();

@@ -773,7 +773,18 @@ const settings = {
     'bool',
     'Miscellaneous',
     ['Auto-click golden cookies OFF', 'Auto-click golden cookies ON'],
-    'Automatically click spawned golden and wrath cookies',
+    'Automatically click spawned golden cookies and other poppable shimmers, except Wrath cookies',
+    true,
+    () => {
+      SyncAutomationIntervals();
+    },
+  ),
+  AutoPopWrinklers: new settingClasses.SettingStandardWithFunc(
+    0,
+    'bool',
+    'Miscellaneous',
+    ['Auto-pop wrinklers OFF', 'Auto-pop wrinklers ON'],
+    'Automatically pop all spawned wrinklers, including shiny wrinklers',
     true,
     () => {
       SyncAutomationIntervals();
@@ -784,7 +795,7 @@ const settings = {
     'bool',
     'Miscellaneous',
     ['Auto-buy best PP OFF', 'Auto-buy best PP ON'],
-    'Automatically buy the affordable building or upgrade with the lowest payback period',
+    'Automatically buy the affordable building or upgrade with the lowest payback period, excluding Golden switch',
     true,
     () => {
       SyncAutomationIntervals();

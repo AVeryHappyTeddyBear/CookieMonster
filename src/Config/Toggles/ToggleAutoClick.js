@@ -78,7 +78,7 @@ export function ToggleAutoClick() {
   }, 1);
 }
 
-/** Automatically pops every currently spawned golden/wrath cookie. */
+/** Automatically pops every currently spawned shimmer that can be popped. */
 export function ClickGoldenCookies() {
   if (
     Game.mods.cookieMonsterFramework.saveData.cookieMonsterMod.settings.AutoClickGolden !== 1
@@ -87,7 +87,20 @@ export function ClickGoldenCookies() {
 
   Object.keys(Game.shimmers).forEach((id) => {
     const shimmer = Game.shimmers[id];
-    if (shimmer.type === 'golden' && typeof shimmer.pop === 'function') shimmer.pop();
+    if (shimmer.type === 'golden' && shimmer.wrath) return;
+    if (typeof shimmer.pop === 'function') shimmer.pop();
+  });
+}
+
+/** Automatically pops every active wrinkler, including shiny ones. */
+export function AutoPopWrinklers() {
+  if (
+    Game.mods.cookieMonsterFramework.saveData.cookieMonsterMod.settings.AutoPopWrinklers !== 1
+  )
+    return;
+
+  Game.wrinklers.forEach((wrinkler) => {
+    if (wrinkler.phase === 2) wrinkler.hp = 0;
   });
 }
 
@@ -128,14 +141,25 @@ export function AutoBuyBestPP() {
   Game.UpgradesInStore.forEach((upgrade) => {
     if (!upgrade || upgrade.bought) return;
     const name = upgrade.name;
+    if (name === 'Golden switch [on]' || name === 'Golden switch [off]') return;
     if (typeof CacheUpgrades[name] === 'undefined') return;
-    consider('upgrade', name, 1, upgrade.getPrice(), CacheUpgrades[name].pp);
+    const price = upgrade.getPrice();
+    if (price <= 0) return;
+    consider('upgrade', name, 1, price, CacheUpgrades[name].pp);
   });
 
   if (!best || best.price > Game.cookies) return;
 
   if (best.type === 'building') {
     Game.Objects[best.name].buy(best.amount);
+  } else if (best.name === 'One mind') {
+    const originalConfirm = window.confirm;
+    window.confirm = () => true;
+    try {
+      Game.Upgrades[best.name].buy();
+    } finally {
+      window.confirm = originalConfirm;
+    }
   } else {
     Game.Upgrades[best.name].buy();
   }
@@ -145,7 +169,10 @@ export function AutoBuyBestPP() {
 export function SyncAutomationIntervals() {
   const settings =
     Game.mods.cookieMonsterFramework.saveData.cookieMonsterMod.settings;
-  const enabled = settings.AutoClickGolden === 1 || settings.AutoBuyPP === 1;
+  const enabled =
+    settings.AutoClickGolden === 1 ||
+    settings.AutoPopWrinklers === 1 ||
+    settings.AutoBuyPP === 1;
 
   if (!enabled) {
     if (typeof automationInterval !== 'undefined') {
@@ -159,6 +186,7 @@ export function SyncAutomationIntervals() {
 
   automationInterval = setInterval(() => {
     ClickGoldenCookies();
+    AutoPopWrinklers();
     AutoBuyBestPP();
   }, 100);
 }
